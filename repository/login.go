@@ -2,8 +2,8 @@ package repository
 
 import (
 	"github.com/jhw66/todo_list/domain"
+	encry "github.com/jhw66/todo_list/internal/Encryption"
 	jwt "github.com/jhw66/todo_list/internal/jwt"
-	"github.com/jhw66/todo_list/internal/util"
 	"github.com/jhw66/todo_list/models"
 )
 
@@ -27,7 +27,7 @@ func (repo *loginRepository) Register(login *domain.LoginRequest) domain.Respons
 	}
 	user.UserName = login.UserName
 	//密码加密
-	if err := util.SetPassword(login.PassWord, &user); err != nil {
+	if err := encry.SetPassword(login.PassWord, &user); err != nil {
 		return domain.Response{
 			Status: 400,
 			Msg:    err.Error(),
@@ -54,7 +54,7 @@ func (repo *loginRepository) Login(login *domain.LoginRequest) domain.Response {
 			Msg:    "用户不存在,请先登录",
 		}
 	}
-	if util.CheckPassword(login.PassWord, user) == false {
+	if encry.CheckPassword(login.PassWord, user) == false {
 		return domain.Response{
 			Status: 400,
 			Msg:    "密码错误",

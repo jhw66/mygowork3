@@ -27,6 +27,7 @@ func (tk *TasksController) Create(c *gin.Context) {
 	}
 	res := tk.TaskUsecase.Create(&task)
 	c.JSON(res.Status, res)
+	//c.JSON() 已经自动帮你完成了序列化，不需要再手动调用 json.Marshal
 }
 
 func (tk *TasksController) Update(c *gin.Context) {

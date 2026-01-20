@@ -2,6 +2,7 @@ package conf
 
 import (
 	"fmt"
+	"strconv"
 
 	"gopkg.in/ini.v1"
 )
@@ -15,6 +16,9 @@ var (
 	DbUser     string
 	DbPassWord string
 	DbName     string
+	RdbAddr    string
+	RdbPw      string
+	RdbDb      int
 )
 
 func Init() {
@@ -24,6 +28,7 @@ func Init() {
 	}
 	LoadServer(file)
 	LoadMysql(file)
+	LoadRedis(file)
 }
 func GetMysqlDSN() string {
 	return fmt.Sprintf(
@@ -43,4 +48,9 @@ func LoadMysql(file *ini.File) {
 	DbUser = file.Section("mysql").Key("DbUser").String()
 	DbPassWord = file.Section("mysql").Key("DbPassWord").String()
 	DbName = file.Section("mysql").Key("DbName").String()
+}
+func LoadRedis(file *ini.File) {
+	RdbAddr = file.Section("redis").Key("RedisAddr").String()
+	RdbPw = file.Section("redis").Key("RedisPw").String()
+	RdbDb, _ = strconv.Atoi(file.Section("redis").Key("RedisDb").String())
 }

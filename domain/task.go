@@ -15,3 +15,8 @@ type Task struct {
 	EndTime   *time.Time
 	User      User `gorm:"foreignKey:Uid;references:ID;constraint:OnDelete:CASCADE,OnUpdate:CASCADE"`
 }
+
+type TaskCache struct {
+	Tasks []Task
+	Count int64
+}

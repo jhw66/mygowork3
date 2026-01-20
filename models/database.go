@@ -50,13 +50,6 @@ func (d *Database) CtreateTask(task *domain.Task) error {
 // 输入关键词查询事项。（需要分页）
 
 func (d *Database) ShowTask(task *domain.ShowTask, uid uint, count *int64, tasks *[]domain.Task) error {
-	if task.PageSize == 0 {
-		task.PageSize = 15
-	}
-	if task.PageNum == 0 {
-		task.PageNum = 1
-	}
-
 	return d.DB.Transaction(func(tx *gorm.DB) error {
 		query := tx.Model(&domain.Task{}).Preload("User").Where("uid = ?", uid)
 		if task.Status != nil {
@@ -72,17 +65,18 @@ func (d *Database) ShowTask(task *domain.ShowTask, uid uint, count *int64, tasks
 			return err
 		}
 
-		if len(*tasks) > 0 {
-			titles := make([]string, len(*tasks))
-			for _, t := range *tasks {
-				titles = append(titles, t.Title)
-			}
-			if err := tx.Model(&domain.Task{}).
-				Where("title IN ?", titles).
-				UpdateColumn("view", gorm.Expr("view + ?", 1)).Error; err != nil {
-				return err
-			}
-		}
+		//view 已经交给 Redis 管理，MySQL 不允许在请求链路里再动它
+		// if len(*tasks) > 0 {
+		// 	titles := make([]string, len(*tasks))
+		// 	for _, t := range *tasks {
+		// 		titles = append(titles, t.Title)
+		// 	}
+		// 	if err := tx.Model(&domain.Task{}).
+		// 		Where("title IN ?", titles).
+		// 		UpdateColumn("view", gorm.Expr("view + ?", 1)).Error; err != nil {
+		// 		return err
+		// 	}
+		// }
 
 		return nil
 	})
