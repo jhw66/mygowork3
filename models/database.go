@@ -92,7 +92,11 @@ func (d *Database) UpdateTask(task *domain.Task) error {
 	if task.Title != "" {
 		db = db.Where("title = ?", task.Title)
 	}
-
+	var count int64
+	db.Count(&count)
+	if count == 0 {
+		return gorm.ErrRecordNotFound
+	}
 	return db.Update("status", task.Status).Error
 }
 

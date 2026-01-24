@@ -3,6 +3,7 @@ package utils
 import (
 	"errors"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
@@ -34,7 +35,11 @@ func GenerateToken(userID int, username string, Password string) (string, error)
 
 // 验证token
 func ParseToken(tokenStr string) (*MyClaims, error) {
-	token, err := jwt.ParseWithClaims(tokenStr, &MyClaims{}, func(token *jwt.Token) (interface{}, error) {
+	parts := strings.SplitN(tokenStr, " ", 2)
+	if len(parts) != 2 || parts[0] != "Bearer" {
+		return nil, errors.New("invalid token format")
+	}
+	token, err := jwt.ParseWithClaims(parts[1], &MyClaims{}, func(token *jwt.Token) (interface{}, error) {
 		return JWTsecret, nil
 	})
 	if err != nil {

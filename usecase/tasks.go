@@ -17,8 +17,8 @@ func NewTasksUseCase(repo domain.TasksRepository) domain.TasksUsecase {
 func (uc *TasksUseCase) Create(task *domain.CreateTask) domain.Response {
 	return uc.repo.Create(task)
 }
-func (uc *TasksUseCase) Show(task *domain.ShowTask) domain.Response {
-	return uc.repo.Show(task)
+func (uc *TasksUseCase) Show(username string, task *domain.ShowTask) domain.Response {
+	return uc.repo.Show(username, task)
 }
 func (uc *TasksUseCase) Update(task *domain.UpdateTask) domain.Response {
 	return uc.repo.Update(task)

@@ -1,0 +1,281 @@
+basePath: /
+definitions:
+  domain.CreateTask:
+    properties:
+      content:
+        type: string
+      password:
+        maxLength: 16
+        minLength: 5
+        type: string
+      status:
+        type: integer
+      title:
+        type: string
+      user_name:
+        maxLength: 15
+        minLength: 3
+        type: string
+    required:
+    - password
+    - user_name
+    type: object
+  domain.DeleteTask:
+    properties:
+      password:
+        maxLength: 16
+        minLength: 5
+        type: string
+      status:
+        type: integer
+      title:
+        type: string
+      user_name:
+        maxLength: 15
+        minLength: 3
+        type: string
+    required:
+    - password
+    - user_name
+    type: object
+  domain.LoginRequest:
+    properties:
+      password:
+        description: 表示这个字段既可以从 JSON 请求体中取值，也可以从表单参数中取值并且Gin 在绑定参数时自动做参数校验，不符合规则就直接报错
+        maxLength: 16
+        minLength: 5
+        type: string
+      user_name:
+        maxLength: 15
+        minLength: 3
+        type: string
+    required:
+    - password
+    - user_name
+    type: object
+  domain.Response:
+    properties:
+      data: {}
+      msg:
+        type: string
+      status:
+        type: integer
+    type: object
+  domain.UpdateTask:
+    properties:
+      content:
+        type: string
+      password:
+        maxLength: 16
+        minLength: 5
+        type: string
+      status:
+        type: integer
+      title:
+        type: string
+      user_name:
+        maxLength: 15
+        minLength: 3
+        type: string
+    required:
+    - password
+    - user_name
+    type: object
+host: localhost:3000
+info:
+  contact:
+    email: support@example.com
+    name: API Support
+    url: http://www.swagger.io/support
+  description: 这是ToDoList的API文档
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: ToDoList API 文档
+  version: "1.0"
+paths:
+  /create:
+    post:
+      consumes:
+      - application/json
+      description: 用户创建任务
+      parameters:
+      - description: 创建任务信息
+        in: body
+        name: createtask
+        required: true
+        schema:
+          $ref: '#/definitions/domain.CreateTask'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.Response'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: 创建任务
+      tags:
+      - 任务管理
+  /delete:
+    delete:
+      consumes:
+      - application/json
+      description: 用户删除任务
+      parameters:
+      - description: 删除任务信息
+        in: body
+        name: deletetask
+        required: true
+        schema:
+          $ref: '#/definitions/domain.DeleteTask'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.Response'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: 删除任务
+      tags:
+      - 任务管理
+  /login:
+    post:
+      consumes:
+      - application/json
+      description: 用户登录入口
+      parameters:
+      - description: 登录信息
+        in: body
+        name: login
+        required: true
+        schema:
+          $ref: '#/definitions/domain.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.Response'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 登录用户
+      tags:
+      - 登录与注册
+  /register:
+    post:
+      consumes:
+      - application/json
+      description: 用户注册入口
+      parameters:
+      - description: 注册信息
+        in: body
+        name: register
+        required: true
+        schema:
+          $ref: '#/definitions/domain.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.Response'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 注册新用户
+      tags:
+      - 登录与注册
+  /show:
+    get:
+      description: 用户查看任务
+      parameters:
+      - description: 页码
+        in: query
+        name: page_num
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      - description: 任务状态
+        in: query
+        name: status
+        type: integer
+      - description: 任务信息关键词
+        in: query
+        name: info
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.Response'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: 查看任务
+      tags:
+      - 任务管理
+  /update:
+    put:
+      consumes:
+      - application/json
+      description: 用户更新任务
+      parameters:
+      - description: 更新任务信息
+        in: body
+        name: updatetask
+        required: true
+        schema:
+          $ref: '#/definitions/domain.UpdateTask'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.Response'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: 更新任务
+      tags:
+      - 任务管理
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

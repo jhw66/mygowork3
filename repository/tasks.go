@@ -46,12 +46,12 @@ func (repo *tasksRepository) Create(task *domain.CreateTask) domain.Response {
 	}
 }
 
-func (repo *tasksRepository) Show(task *domain.ShowTask) domain.Response {
+func (repo *tasksRepository) Show(usernames string, task *domain.ShowTask) domain.Response {
 	var tasks []domain.Task
 	var taskscache domain.TaskCache
 	var count int64
 
-	id, _ := repo.database.UsernameToId(task.UserName)
+	id, _ := repo.database.UsernameToId(usernames)
 
 	if task.PageSize == 0 {
 		task.PageSize = 15
@@ -131,7 +131,7 @@ func (repo *tasksRepository) Update(task *domain.UpdateTask) domain.Response {
 	if err := repo.database.UpdateTask(&newtask); err != nil {
 		return domain.Response{
 			Status: 500,
-			Msg:    "更新失败",
+			Msg:    err.Error(),
 		}
 	}
 	return domain.Response{
